@@ -1,0 +1,4 @@
+/* Supplier manager specific enterprise styles */
+:host {
+  display: block;
+}

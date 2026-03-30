@@ -1,0 +1,48 @@
+<div class="min-h-screen flex items-center justify-center bg-brand-surface dark:bg-brand-surface-dark px-6 py-12 transition-colors duration-500">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-20 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 -right-20 w-[500px] h-[500px] bg-brand-secondary/5 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="w-full max-w-md relative z-10 glass rounded-[2.5rem] border border-white/20 shadow-2xl p-10 animate-fade-in">
+    <div class="text-center mb-10">
+      <div class="w-16 h-16 bg-brand-primary rounded-2xl flex items-center justify-center text-white shadow-lg mx-auto mb-6">
+        <i-lucide name="package" class="w-8 h-8"></i-lucide>
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight">Welcome Back</h1>
+      <p class="text-slate-500 mt-2">Enter your credentials to access the system</p>
+    </div>
+
+    <form class="space-y-6" (submit)="$event.preventDefault(); authStore.mockLogin(email.value)">
+      <div class="space-y-2">
+        <label class="text-sm font-bold ml-1 text-slate-700 dark:text-slate-300">Email Address</label>
+        <div class="relative group">
+           <i-lucide name="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-brand-primary transition-colors"></i-lucide>
+           <input #email type="email" placeholder="admin@antigravity.io" class="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between ml-1">
+          <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Password</label>
+          <a class="text-xs text-brand-primary font-bold hover:underline cursor-pointer">Forgot Password?</a>
+        </div>
+        <div class="relative group">
+           <i-lucide name="shield-check" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-brand-primary transition-colors"></i-lucide>
+           <input type="password" placeholder="••••••••" class="w-full pl-12 pr-4 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="authStore.isLoading()" class="w-full py-4 bg-brand-primary hover:bg-brand-primary/90 text-white rounded-2xl font-bold transition-all shadow-xl shadow-blue-500/20 active:scale-95 disabled:opacity-50">
+        {{ authStore.isLoading() ? 'Connecting' : 'Authorize Access' }}
+      </button>
+    </form>
+
+    <div class="mt-8 text-center">
+      <p class="text-sm text-slate-500">
+        Don't have an enterprise account? 
+        <a routerLink="/register" class="text-brand-primary font-bold hover:underline">Request Onboarding</a>
+      </p>
+    </div>
+  </div>
+</div>

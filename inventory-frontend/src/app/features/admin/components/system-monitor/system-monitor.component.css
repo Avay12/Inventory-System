@@ -1,0 +1,4 @@
+/* System monitor specific enterprise styles */
+:host {
+  display: block;
+}

@@ -1,0 +1,39 @@
+<div class="min-h-screen flex items-center justify-center bg-brand-surface dark:bg-brand-surface-dark px-6 py-12 transition-colors duration-500">
+  <div class="w-full max-w-md glass rounded-[2.5rem] border border-white/20 shadow-2xl p-10">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold tracking-tight">Tenant Onboarding</h1>
+      <p class="text-slate-500 mt-2">Request access for your organization</p>
+    </div>
+
+    <form class="space-y-6" (submit)="$event.preventDefault()">
+      <div class="space-y-4">
+         <div class="space-y-2">
+           <label class="text-sm font-bold ml-1 text-slate-700 dark:text-slate-300">Organization Name</label>
+           <input type="text" placeholder="Coffee Co." class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+         </div>
+         <div class="space-y-2">
+           <label class="text-sm font-bold ml-1 text-slate-700 dark:text-slate-300">Admin Email</label>
+           <input type="email" placeholder="admin@organization.io" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+         </div>
+         <div class="space-y-2">
+           <label class="text-sm font-bold ml-1 text-slate-700 dark:text-slate-300">System Role</label>
+           <select class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium appearance-none">
+              <option>Regional Manager</option>
+              <option>Store Owner</option>
+              <option>Inventory Auditor</option>
+           </select>
+         </div>
+      </div>
+
+      <button type="submit" class="w-full py-4 bg-brand-primary hover:bg-brand-primary/90 text-white rounded-2xl font-bold transition-all shadow-xl shadow-blue-500/20 active:scale-95 disabled:opacity-50 mt-4">
+        Request Enterprise Activation
+      </button>
+    </form>
+
+    <div class="mt-8 text-center border-t border-slate-200 dark:border-slate-800 pt-6">
+       <a routerLink="/login" class="text-sm text-slate-500 hover:text-brand-primary transition-colors font-semibold">
+          Return to Login Portal
+       </a>
+    </div>
+  </div>
+</div>

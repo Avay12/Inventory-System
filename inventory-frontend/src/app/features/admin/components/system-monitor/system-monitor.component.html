@@ -1,0 +1,23 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in slide-in-from-top-4 duration-500">
+  <div *ngFor="let m of metrics()" class="glass p-6 rounded-3xl border border-white/10 shadow-xl relative overflow-hidden group hover:scale-[1.02] transition-transform">
+    <div class="absolute -top-12 -right-12 w-24 h-24 bg-white/5 rounded-full blur-2xl group-hover:bg-white/10 transition-colors"></div>
+    <div class="flex items-center justify-between mb-4">
+      <div [ngClass]="{
+        'bg-green-500/10 text-green-500': m.status === 'healthy',
+        'bg-yellow-500/10 text-yellow-500': m.status === 'issue',
+        'bg-red-500/10 text-red-500': m.status === 'critical'
+      }" class="w-10 h-10 rounded-xl flex items-center justify-center">
+        <i-lucide [name]="m.icon" class="w-5 h-5"></i-lucide>
+      </div>
+      <span [ngClass]="{
+        'bg-green-500/20 text-green-500': m.status === 'healthy',
+        'bg-yellow-500/20 text-yellow-500': m.status === 'issue',
+        'bg-red-500/20 text-red-500': m.status === 'critical'
+      }" class="px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-widest">
+        {{ m.status }}
+      </span>
+    </div>
+    <p class="text-xs font-bold text-slate-500 uppercase tracking-widest">{{ m.label }}</p>
+    <h3 class="text-2xl font-black mt-1">{{ m.value }}</h3>
+  </div>
+</div>

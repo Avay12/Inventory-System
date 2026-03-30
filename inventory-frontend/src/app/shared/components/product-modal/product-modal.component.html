@@ -1,0 +1,51 @@
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+  <div class="w-full max-w-lg glass rounded-[2.5rem] border border-white/20 shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-500">
+    <div class="p-8 pb-0 flex items-center justify-between">
+       <h2 class="text-2xl font-bold">{{ product ? 'Edit Product' : 'Add New Product' }}</h2>
+       <button (click)="close.emit()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400">
+         <i-lucide name="x" class="w-6 h-6"></i-lucide>
+       </button>
+    </div>
+
+    <form class="p-8 space-y-6" (submit)="$event.preventDefault(); submit.emit(formData)">
+       <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2 space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Product Name</label>
+             <input [(ngModel)]="formData.name" name="name" type="text" placeholder="Whole Milk 1L" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+          </div>
+
+          <div class="space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">SKU</label>
+             <input [(ngModel)]="formData.sku" name="sku" type="text" placeholder="MLK-001" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-mono">
+          </div>
+
+          <div class="space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Price</label>
+             <div class="relative">
+                <span class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                <input [(ngModel)]="formData.price" name="price" type="number" step="0.01" class="w-full pl-10 pr-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+             </div>
+          </div>
+
+          <div class="space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Alert Threshold</label>
+             <input [(ngModel)]="formData.lowStockThreshold" name="threshold" type="number" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+          </div>
+
+          <div class="space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Initial Stock</label>
+             <input [(ngModel)]="formData.currentStockCount" name="stock" type="number" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+          </div>
+       </div>
+
+       <div class="pt-4 flex items-center space-x-4">
+          <button type="button" (click)="close.emit()" class="flex-1 py-4 glass border border-slate-200 dark:border-white/10 rounded-2xl font-bold hover:bg-slate-100 transition-all active:scale-95 text-slate-600 dark:text-slate-400">
+             Cancel
+          </button>
+          <button type="submit" class="flex-[2] py-4 bg-brand-primary text-white rounded-2xl font-bold shadow-xl shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-95">
+             {{ product ? 'Save Changes' : 'Create Product' }}
+          </button>
+       </div>
+    </form>
+  </div>
+</div>

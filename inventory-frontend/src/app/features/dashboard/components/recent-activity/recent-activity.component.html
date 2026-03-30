@@ -1,0 +1,43 @@
+<div class="glass rounded-3xl border border-white/10 shadow-2xl p-6 overflow-hidden">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-bold">Recent Operations</h2>
+    <span class="px-3 py-1 bg-brand-primary/5 text-brand-primary text-[10px] font-black uppercase tracking-widest rounded-full ring-1 ring-brand-primary/10">Live Stream</span>
+  </div>
+
+  <div class="space-y-4">
+    <div *ngFor="let a of activities()" 
+         class="flex items-center justify-between p-4 rounded-2xl border border-transparent hover:bg-white/50 dark:hover:bg-slate-900/50 hover:border-slate-100 dark:hover:border-slate-800 transition-all group">
+      
+      <div class="flex items-center space-x-4">
+        <div [ngClass]="{
+          'bg-emerald-500/10 text-emerald-500': a.type === 'Purchase',
+          'bg-orange-500/10 text-orange-500': a.type === 'Sale',
+          'bg-red-500/10 text-red-500': a.type === 'Waste',
+          'bg-blue-500/10 text-blue-500': a.type === 'Adjustment'
+        }" class="w-10 h-10 rounded-xl flex items-center justify-center">
+          <i-lucide [name]="a.type === 'Purchase' ? 'plus' : (a.type === 'Sale' ? 'shopping-cart' : (a.type === 'Waste' ? 'trash' : 'settings'))" class="w-5 h-5"></i-lucide>
+        </div>
+        
+        <div>
+          <p class="font-bold text-sm">{{a.product}}</p>
+          <p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest">{{a.type}} • {{a.timestamp}}</p>
+        </div>
+      </div>
+
+      <div class="text-right">
+        <p class="font-black text-sm" [ngClass]="a.quantity > 0 ? 'text-emerald-500' : 'text-slate-700 dark:text-slate-300'">
+            {{ a.quantity > 0 ? '+' : '' }}{{a.quantity}}
+        </p>
+        <span [ngClass]="{
+          'text-emerald-500': a.status === 'Completed',
+          'text-amber-500': a.status === 'Pending',
+          'text-red-500': a.status === 'Error'
+        }" class="text-[9px] font-black uppercase tracking-tighter">{{a.status}}</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="w-full mt-6 py-3 text-xs font-bold text-slate-400 hover:text-brand-primary transition-colors border-t border-slate-100 dark:border-slate-800">
+     View Detailed Audit Log
+  </button>
+</div>

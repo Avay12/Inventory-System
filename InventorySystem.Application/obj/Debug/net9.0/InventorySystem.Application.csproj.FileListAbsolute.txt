@@ -1,0 +1,15 @@
+D:\Project\Inventory System\InventorySystem.Application\bin\Debug\net9.0\InventorySystem.Application.deps.json
+D:\Project\Inventory System\InventorySystem.Application\bin\Debug\net9.0\InventorySystem.Application.dll
+D:\Project\Inventory System\InventorySystem.Application\bin\Debug\net9.0\InventorySystem.Application.pdb
+D:\Project\Inventory System\InventorySystem.Application\bin\Debug\net9.0\InventorySystem.Core.dll
+D:\Project\Inventory System\InventorySystem.Application\bin\Debug\net9.0\InventorySystem.Core.pdb
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.csproj.AssemblyReference.cache
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.AssemblyInfoInputs.cache
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.AssemblyInfo.cs
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.csproj.CoreCompileInputs.cache
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\Inventor.494326BD.Up2Date
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.dll
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\refint\InventorySystem.Application.dll
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\InventorySystem.Application.pdb
+D:\Project\Inventory System\InventorySystem.Application\obj\Debug\net9.0\ref\InventorySystem.Application.dll

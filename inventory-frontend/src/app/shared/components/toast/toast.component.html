@@ -1,0 +1,12 @@
+<div class="fixed top-24 right-6 z-[100] flex flex-col space-y-4">
+  <div *ngFor="let t of toasts()" 
+       [ngClass]="{
+         'bg-emerald-500 shadow-emerald-500/30': t.type === 'success',
+         'bg-red-500 shadow-red-500/30': t.type === 'error',
+         'bg-amber-500 shadow-amber-500/30': t.type === 'warning'
+       }"
+       class="px-6 py-4 rounded-2xl text-white font-bold flex items-center space-x-3 shadow-2xl transition-all duration-300 animate-in slide-in-from-right-4">
+    <i-lucide [name]="t.type === 'success' ? 'shield-check' : 'alert-triangle'" class="w-6 h-6"></i-lucide>
+    <span>{{t.message}}</span>
+  </div>
+</div>

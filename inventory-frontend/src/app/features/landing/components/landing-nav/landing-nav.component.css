@@ -1,0 +1,4 @@
+/* Landing nav specific enterprise styles */
+:host {
+  display: block;
+}

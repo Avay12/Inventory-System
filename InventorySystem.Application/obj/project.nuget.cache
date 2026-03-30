@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dgSpecHash": "CcKV1EpCMLI=",
+  "success": true,
+  "projectFilePath": "D:\\Project\\Inventory System\\InventorySystem.Application\\InventorySystem.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\fluentvalidation\\11.11.0\\fluentvalidation.11.11.0.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\11.11.0\\fluentvalidation.dependencyinjectionextensions.11.11.0.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\mediatr\\12.5.0\\mediatr.12.5.0.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\mediatr.contracts\\2.0.1\\mediatr.contracts.2.0.1.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.14\\microsoft.aspnetcore.app.ref.9.0.14.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.14\\microsoft.netcore.app.ref.9.0.14.nupkg.sha512",
+    "C:\\Users\\SQLDEVELOPER\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.14\\microsoft.windowsdesktop.app.ref.9.0.14.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "message": "InventorySystem.Application depends on MediatR (>= 12.4.2) but MediatR 12.4.2 was not found. MediatR 12.5.0 was resolved instead.",
+      "projectPath": "D:\\Project\\Inventory System\\InventorySystem.Application\\InventorySystem.Application.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\Project\\Inventory System\\InventorySystem.Application\\InventorySystem.Application.csproj",
+      "libraryId": "MediatR",
+      "targetGraphs": [
+        "net9.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/* Recipe builder specific enterprise styles */
+:host {
+  display: block;
+}

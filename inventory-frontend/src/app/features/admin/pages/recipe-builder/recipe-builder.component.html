@@ -1,0 +1,98 @@
+<div class="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-6 duration-1000">
+  
+  <!-- Recipe Sidebar -->
+  <div class="lg:col-span-1 space-y-4">
+    <div class="flex items-center justify-between px-2">
+      <h2 class="text-xl font-bold">Catalog</h2>
+      <button (click)="loadRecipes()" class="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+        <i-lucide name="refresh-cw" class="w-4 h-4 text-slate-400"></i-lucide>
+      </button>
+    </div>
+    
+    <div class="flex flex-col space-y-2">
+      <div *ngFor="let r of recipes()" 
+           (click)="select(r)"
+           [ngClass]="selectedRecipe()?.id === r.id ? 'bg-brand-primary text-white shadow-xl shadow-blue-500/20' : 'glass hover:bg-white/10 dark:hover:bg-slate-800/10'"
+           class="p-4 rounded-2xl cursor-pointer transition-all duration-300">
+        <div class="flex items-center justify-between">
+           <span class="font-bold truncate">{{r.name}}</span>
+           <i-lucide [name]="'chevron-right'" class="w-4 h-4 opacity-50"></i-lucide>
+        </div>
+        <p class="text-[10px] mt-1 opacity-70 tracking-widest uppercase font-black">{{r.ingredients.length}} Components</p>
+      </div>
+      <button class="w-full text-center py-4 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl text-slate-400 hover:border-brand-primary hover:text-brand-primary transition-all font-bold">
+        + New Recipe
+      </button>
+    </div>
+  </div>
+
+  <!-- Builder Area -->
+  <div class="lg:col-span-2">
+    <div *ngIf="selectedRecipe()" class="glass rounded-[2.5rem] border border-white/10 shadow-2xl p-8 lg:p-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+        <div>
+          <h1 class="text-4xl font-black tracking-tighter">{{selectedRecipe()?.name}}</h1>
+          <p class="text-slate-500 mt-2 font-medium">{{selectedRecipe()?.description}}</p>
+        </div>
+        <div class="flex space-x-3">
+          <button (click)="isEditing.set(!isEditing())" class="px-6 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-sm font-bold hover:shadow-xl transition-all">
+            {{ isEditing() ? 'Cancel' : 'Edit BOM' }}
+          </button>
+          <button class="px-8 py-3 bg-brand-primary text-white rounded-2xl font-bold shadow-xl shadow-blue-500/20 hover:scale-105 active:scale-95 transition-all">
+            Save Changes
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-center justify-between px-4 text-xs font-black uppercase tracking-widest text-slate-400 mb-2">
+           <span>Ingredient Mapping</span>
+           <span class="mr-32">Dose / Unit</span>
+        </div>
+
+        <div *ngFor="let ing of selectedRecipe()?.ingredients; let i = index" class="group flex items-center justify-between p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-transparent hover:border-brand-primary/20 transition-all">
+           <div class="flex items-center flex-1 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mr-4 text-slate-400 group-hover:bg-brand-primary/10 group-hover:text-brand-primary transition-colors">
+                <i-lucide name="package" class="w-5 h-5"></i-lucide>
+              </div>
+              <div>
+                <p class="font-bold truncate max-w-[150px] md:max-w-xs">{{ing.name}}</p>
+                <div class="flex items-center mt-0.5">
+                   <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2"></div>
+                   <span class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">Stock Link Active</span>
+                </div>
+              </div>
+           </div>
+           
+           <div class="flex items-center space-x-4">
+              <div class="relative w-32">
+                 <input type="number" [(ngModel)]="ing.quantity" [disabled]="!isEditing()" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl text-center font-bold outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all">
+                 <span class="absolute -bottom-5 left-0 w-full text-center text-[9px] font-black uppercase text-slate-400">{{ing.unit}}</span>
+              </div>
+              <button *ngIf="isEditing()" (click)="removeIngredient(i)" class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+                <i-lucide name="trash" class="w-5 h-5"></i-lucide>
+              </button>
+           </div>
+        </div>
+
+        <button *ngIf="isEditing()" (click)="addIngredient()" class="w-full py-4 border-2 border-dashed border-brand-primary/20 rounded-2xl text-brand-primary hover:bg-brand-primary/5 transition-all font-bold flex items-center justify-center space-x-2">
+           <i-lucide name="plus" class="w-5 h-5"></i-lucide>
+           <span>Add Map Entry</span>
+        </button>
+      </div>
+
+      <div class="mt-12 p-8 rounded-3xl bg-amber-500/5 border border-amber-500/20">
+         <div class="flex space-x-4">
+            <i-lucide name="alert-triangle" class="w-6 h-6 text-amber-500 shrink-0"></i-lucide>
+            <div>
+               <h4 class="font-bold text-amber-600 dark:text-amber-500">Auto-Deduction Logic</h4>
+               <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                 When a <strong>{{selectedRecipe()?.name}}</strong> is sold via POS or transactional log, the system will atomically subtract the specified quantities from your live stock levels.
+               </p>
+            </div>
+         </div>
+      </div>
+    </div>
+  </div>
+
+</div>

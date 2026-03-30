@@ -1,0 +1,49 @@
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
+  <div class="w-full max-w-lg glass rounded-[2.5rem] border border-white/20 shadow-2xl overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-4 duration-500">
+    <div class="p-8 pb-0 flex items-center justify-between">
+       <h2 class="text-2xl font-bold">Record Transaction</h2>
+       <button (click)="close.emit()" class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400">
+         <i-lucide name="x" class="w-6 h-6"></i-lucide>
+       </button>
+    </div>
+
+    <form class="p-8 space-y-6" (submit)="$event.preventDefault(); submit.emit(formData)">
+       <div class="space-y-4">
+          <div class="space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Select Product</label>
+             <select [(ngModel)]="formData.productId" name="productId" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium appearance-none">
+                <option *ngFor="let p of products" [value]="p.id">{{p.name}} ({{p.currentStockCount}})</option>
+             </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+             <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Type</label>
+                <select [(ngModel)]="formData.type" name="type" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium appearance-none">
+                   <option [value]="5">Sale</option>
+                   <option [value]="6">Waste</option>
+                   <option [value]="7">Purchase</option>
+                   <option [value]="3">Adjustment</option>
+                </select>
+             </div>
+
+             <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Quantity</label>
+                <input [(ngModel)]="formData.quantity" name="quantity" type="number" class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium">
+             </div>
+          </div>
+
+          <div class="space-y-2">
+             <label class="text-xs font-bold uppercase tracking-widest text-slate-500 ml-1">Notes</label>
+             <textarea [(ngModel)]="formData.notes" name="notes" placeholder="Reason for transaction..." class="w-full px-6 py-4 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary transition-all font-medium resize-none" rows="3"></textarea>
+          </div>
+       </div>
+
+       <div class="pt-4">
+          <button type="submit" class="w-full py-4 bg-brand-primary text-white rounded-2xl font-bold shadow-xl shadow-blue-500/20 transition-all hover:scale-[1.02] active:scale-95">
+             Process Transaction
+          </button>
+       </div>
+    </form>
+  </div>
+</div>

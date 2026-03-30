@@ -1,0 +1,8 @@
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.csproj.AssemblyReference.cache
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\rpswa.dswa.cache.json
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.AssemblyInfoInputs.cache
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.AssemblyInfo.cs
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.csproj.CoreCompileInputs.cache
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.MvcApplicationPartsAssemblyInfo.cs
+D:\Project\Inventory System\InventorySystem.Api\obj\Debug\net9.0\InventorySystem.Api.MvcApplicationPartsAssemblyInfo.cache

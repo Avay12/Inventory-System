@@ -1,0 +1,11 @@
+D:\Project\Inventory System\InventorySystem.Core\bin\Debug\net10.0\InventorySystem.Core.deps.json
+D:\Project\Inventory System\InventorySystem.Core\bin\Debug\net10.0\InventorySystem.Core.dll
+D:\Project\Inventory System\InventorySystem.Core\bin\Debug\net10.0\InventorySystem.Core.pdb
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\InventorySystem.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\InventorySystem.Core.AssemblyInfoInputs.cache
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\InventorySystem.Core.AssemblyInfo.cs
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\InventorySystem.Core.csproj.CoreCompileInputs.cache
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\InventorySystem.Core.dll
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\refint\InventorySystem.Core.dll
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\InventorySystem.Core.pdb
+D:\Project\Inventory System\InventorySystem.Core\obj\Debug\net10.0\ref\InventorySystem.Core.dll

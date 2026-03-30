@@ -1,0 +1,115 @@
+<div class="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+  
+  <app-system-monitor></app-system-monitor>
+
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div>
+      <h1 class="text-4xl font-black tracking-tight">Admin Console</h1>
+      <p class="text-slate-500 mt-2 font-medium">System configuration and master data management.</p>
+    </div>
+    <div class="flex items-center space-x-3 bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+       <div class="w-10 h-10 rounded-xl bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+          <i-lucide name="database" class="w-5 h-5"></i-lucide>
+       </div>
+       <div class="pr-4 text-xs">
+          <p class="font-black uppercase tracking-widest text-slate-400">Node Sync</p>
+          <p class="font-bold">Primary-01 (Stable)</p>
+       </div>
+    </div>
+  </div>
+
+  <!-- Admin Navigation Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    
+    <!-- Suppliers Card -->
+    <div class="glass p-8 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden group hover:-translate-y-2 transition-all">
+       <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-primary/5 rounded-full blur-2xl group-hover:bg-brand-primary/10 transition-colors"></div>
+       <div class="w-14 h-14 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary mb-6 group-hover:scale-110 transition-transform">
+          <i-lucide name="truck" class="w-7 h-7"></i-lucide>
+       </div>
+       <h3 class="text-2xl font-bold mb-2">Vendors</h3>
+       <p class="text-slate-500 text-sm mb-8 leading-relaxed">Manage global supplier registry, contact points, and shipping performance metrics.</p>
+       <a routerLink="/admin/suppliers" class="inline-flex items-center text-sm font-bold text-brand-primary group-hover:underline">
+         Open Directory <i-lucide name="arrow-right" class="w-4 h-4 ml-2"></i-lucide>
+       </a>
+    </div>
+
+    <!-- Recipes Card -->
+    <div class="glass p-8 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden group hover:-translate-y-2 transition-all">
+       <div class="absolute -top-12 -right-12 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-colors"></div>
+       <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 mb-6 group-hover:scale-110 transition-transform">
+          <i-lucide name="chef-hat" class="w-7 h-7"></i-lucide>
+       </div>
+       <h3 class="text-2xl font-bold mb-2">BOM Builder</h3>
+       <p class="text-slate-500 text-sm mb-8 leading-relaxed">Define Bill of Materials (BOM) for products. Map recipes to atomic inventory deduction logic.</p>
+       <a routerLink="/admin/recipes" class="inline-flex items-center text-sm font-bold text-emerald-500 group-hover:underline">
+         Configure Recipes <i-lucide name="arrow-right" class="w-4 h-4 ml-2"></i-lucide>
+       </a>
+    </div>
+
+    <!-- Users Card -->
+    <div class="glass p-8 rounded-[2.5rem] border border-white/10 shadow-2xl relative overflow-hidden group hover:-translate-y-2 transition-all opacity-60">
+       <div class="absolute -top-12 -right-12 w-32 h-32 bg-orange-500/5 rounded-full blur-2xl transition-colors"></div>
+       <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center text-orange-500 mb-6">
+          <i-lucide name="users" class="w-7 h-7"></i-lucide>
+       </div>
+       <h3 class="text-2xl font-bold mb-2">IAM Controls</h3>
+       <p class="text-slate-500 text-sm mb-8 leading-relaxed">User role management, tenant isolation permissions, and granular access control lists.</p>
+       <span class="text-xs font-black uppercase tracking-widest text-orange-500/50">Next Iteration</span>
+    </div>
+
+  </div>
+
+  <!-- Master Data Quick View -->
+  <div class="grid lg:grid-cols-2 gap-8">
+     <div class="glass p-8 rounded-[2.5rem] border border-white/10 shadow-xl overflow-hidden">
+        <div class="flex items-center justify-between mb-8">
+           <h4 class="text-xl font-bold">Top Vendors</h4>
+           <button class="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+              <i-lucide name="more-horizontal" class="w-5 h-5 text-slate-400"></i-lucide>
+           </button>
+        </div>
+        <div class="space-y-6">
+           <div *ngFor="let s of suppliers" class="flex items-center justify-between">
+              <div class="flex items-center">
+                 <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mr-4 text-slate-400 font-bold">{{s.name.charAt(0)}}</div>
+                 <div>
+                    <p class="font-bold text-sm">{{s.name}}</p>
+                    <p class="text-[10px] text-slate-500">{{s.email}}</p>
+                 </div>
+              </div>
+              <button class="text-[10px] font-black uppercase text-brand-primary tracking-widest">Profile</button>
+           </div>
+        </div>
+     </div>
+
+     <div class="glass p-8 rounded-[2.5rem] border border-white/10 shadow-xl overflow-hidden">
+        <div class="flex items-center justify-between mb-8">
+           <h4 class="text-xl font-bold">Recipe Distribution</h4>
+           <button class="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+              <i-lucide name="more-horizontal" class="w-5 h-5 text-slate-400"></i-lucide>
+           </button>
+        </div>
+        <div class="space-y-6">
+           <div *ngFor="let r of recipes" class="flex items-center justify-between">
+              <div class="flex items-center">
+                 <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mr-4 text-emerald-500">
+                    <i-lucide name="receipt" class="w-5 h-5"></i-lucide>
+                 </div>
+                 <div>
+                    <p class="font-bold text-sm">{{r.name}}</p>
+                    <p class="text-[10px] text-slate-500">{{r.ingredients}} Linked Ingredients</p>
+                 </div>
+              </div>
+              <div class="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                 <div class="h-full bg-emerald-500" [style.width.%]="r.ingredients * 20"></div>
+              </div>
+           </div>
+        </div>
+     </div>
+  </div>
+
+  <app-audit-log></app-audit-log>
+
+</div>

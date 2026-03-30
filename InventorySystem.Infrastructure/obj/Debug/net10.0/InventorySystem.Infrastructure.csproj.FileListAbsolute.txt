@@ -1,0 +1,17 @@
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Infrastructure.deps.json
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Infrastructure.dll
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Infrastructure.pdb
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Application.dll
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Core.dll
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Application.pdb
+D:\Project\Inventory System\InventorySystem.Infrastructure\bin\Debug\net10.0\InventorySystem.Core.pdb
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.csproj.AssemblyReference.cache
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.AssemblyInfoInputs.cache
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.AssemblyInfo.cs
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\Inventor.396E51AD.Up2Date
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.dll
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\refint\InventorySystem.Infrastructure.dll
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\InventorySystem.Infrastructure.pdb
+D:\Project\Inventory System\InventorySystem.Infrastructure\obj\Debug\net10.0\ref\InventorySystem.Infrastructure.dll
